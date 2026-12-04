@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import NewsPage from './pages/NewsPage';
 import StandingsPage from './pages/StandingsPage';
 import DriversTeamsPage from './pages/DriversTeamsPage';
+import TeamDetailPage from './pages/TeamDetailPage';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="/noticias" element={<NewsPage />} />
             <Route path="/clasificaciones" element={<StandingsPage />} />
             <Route path="/pilotos" element={<DriversTeamsPage />} />
+            <Route path="/escuderia/:id" element={<TeamDetailPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/panel" element={<DashboardPage profile={profile} />} />
           </Routes>
