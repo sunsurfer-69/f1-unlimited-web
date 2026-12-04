@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 export default function DriversTeamsPage() {
@@ -48,20 +50,39 @@ export default function DriversTeamsPage() {
               className="rounded-xl border border-[#232836] bg-[#151821] overflow-hidden"
             >
               <div
-                className="flex items-center justify-between px-6 py-4 border-b border-[#232836]"
+                className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-[#232836]"
                 style={{ borderLeft: `6px solid ${team.color_hex || '#E10600'}` }}
               >
                 <div className="flex items-center gap-3">
                   {team.logo_url && (
-                    <img src={team.logo_url} alt={team.name} className="h-8 w-8 object-contain" />
+                    <img src={team.logo_url} alt={team.name} className="h-9 w-9 object-contain" />
                   )}
-                  <h2 className="font-display text-2xl font-black uppercase text-white">
-                    {team.name}
-                  </h2>
+                  <div>
+                    <Link
+                      to={`/escuderia/${team.id}`}
+                      className="font-display text-2xl font-black uppercase text-white hover:text-[#E10600] transition"
+                    >
+                      {team.name}
+                    </Link>
+                    {team.headquarters && (
+                      <p className="flex items-center gap-1 text-xs text-gray-400">
+                        <MapPin className="h-3 w-3" /> {team.headquarters}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <span className="font-display text-sm font-bold text-gray-400">
-                  {team.constructor_points} PTS
-                </span>
+
+                <div className="flex items-center gap-4">
+                  <span className="font-display text-sm font-bold text-gray-400">
+                    {team.constructor_points} PTS
+                  </span>
+                  <Link
+                    to={`/escuderia/${team.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#232836] bg-[#0B0D12] px-3.5 py-2 font-display text-xs font-bold uppercase text-white hover:border-[#E10600] transition"
+                  >
+                    Ver Escudería <ArrowRight className="h-3.5 w-3.5 text-[#E10600]" />
+                  </Link>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-6">
@@ -97,7 +118,10 @@ export default function DriversTeamsPage() {
                         </span>
                       </div>
                       <h3 className="mt-1 font-display text-lg font-bold text-white truncate">
-                        {d.display_name} <span className="text-xs text-gray-400">({d.nationality})</span>
+                        {d.display_name}{' '}
+                        {d.nationality && (
+                          <span className="text-xs text-gray-400">({d.nationality})</span>
+                        )}
                       </h3>
                       <p className="mt-1 text-xs text-gray-400 line-clamp-2">
                         {d.bio || 'Piloto oficial de la parrilla.'}
